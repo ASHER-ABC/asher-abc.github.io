@@ -20,9 +20,30 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>[hidden]{display:none!important} html,body{margin:0} img{max-width:100%} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>[hidden]{display:none!important} html,body{margin:0} img{max-width:100%} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img.fe{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block;pointer-events:none;-webkit-user-drag:none}
+</style>
 </head>
 <body>
+<script>
+// 把畫面上的表情符號換成同一套可愛的卡通圖（Microsoft Fluent Emoji）
+(function(){
+const FE=new Set(["1f0cf", "1f170", "1f308", "1f30a", "1f319", "1f31f", "1f324", "1f327", "1f331", "1f332", "1f333", "1f339", "1f33e", "1f343", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f351", "1f352", "1f353", "1f356", "1f35e", "1f366", "1f36c", "1f372", "1f37c", "1f37d", "1f382", "1f383", "1f384", "1f388", "1f389", "1f3a7", "1f3a8", "1f3a9", "1f3ac", "1f3ae", "1f3af", "1f3c6", "1f3d6", "1f3e0", "1f3fa", "1f407", "1f40c", "1f40d", "1f410", "1f411", "1f414", "1f418", "1f41b", "1f41c", "1f41d", "1f41f", "1f422", "1f426", "1f426-200d-2b1b", "1f430", "1f431", "1f433", "1f435", "1f436", "1f437", "1f438", "1f440", "1f441", "1f442", "1f443", "1f444", "1f447", "1f448", "1f449", "1f454", "1f456", "1f457", "1f45c", "1f460", "1f466", "1f467", "1f468", "1f476", "1f47b", "1f47e", "1f483", "1f485", "1f48d", "1f49b", "1f4a1", "1f4aa", "1f4b0", "1f4ba", "1f4c5", "1f4c6", "1f4cc", "1f4d6", "1f4e6", "1f4f1", "1f4ff", "1f501", "1f50a", "1f517", "1f51f", "1f522", "1f524", "1f525", "1f52a", "1f534", "1f575", "1f578", "1f58a", "1f5c4", "1f5e3", "1f5fa", "1f600", "1f604", "1f60a", "1f60b", "1f62d", "1f634", "1f637", "1f648", "1f64b", "1f686", "1f689", "1f68c", "1f690", "1f699", "1f6a4", "1f6ab", "1f6b2", "1f6cf", "1f6dd", "1f6e3", "1f912", "1f916", "1f917", "1f925", "1f934", "1f93f", "1f941", "1f945", "1f94a", "1f95a", "1f95c", "1f963", "1f964", "1f967", "1f969", "1f96f", "1f981", "1f986", "1f98a", "1f996", "1f9b4", "1f9b5", "1f9b6", "1f9b7", "1f9d1", "1f9d1-200d-1f3eb", "1f9d2", "1f9e2", "1f9e5", "1f9e6", "1f9e9", "1f9f3", "1f9fc", "1f9fe", "1fa81", "1fa84", "1faad", "1fab5", "1faf5", "23f0", "2600", "2615", "26bd", "26cf", "26f0", "26f5", "26f8", "2702", "2708", "2709", "270b", "2728", "2744", "2753", "2764", "2795", "2796", "2b06", "2b50", "35-20e3", "36-20e3"]);
+const re=/[0-9#*]️?⃣|\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}️?|[\u{1F3FB}-\u{1F3FF}])*/gu;
+const key=e=>[...e].filter(c=>c!=='️').map(c=>c.codePointAt(0).toString(16)).join('-');
+const SKIP={SCRIPT:1,STYLE:1,TITLE:1,TEXTAREA:1,INPUT:1,OPTION:1,SELECT:1};
+function fix(n){ const t=n.nodeValue; if(!t) return; re.lastIndex=0; if(!re.test(t)) return; re.lastIndex=0;
+  const p=n.parentNode; if(!p||SKIP[p.nodeName]) return;
+  const f=document.createDocumentFragment(); let last=0,m,ch=false;
+  while((m=re.exec(t))){ const k=key(m[0]); if(!FE.has(k)) continue; ch=true;
+    if(m.index>last) f.appendChild(document.createTextNode(t.slice(last,m.index)));
+    const i=document.createElement('img'); i.className='fe'; i.src='img/fe/'+k+'.png'; i.alt=m[0]; i.draggable=false; f.appendChild(i); last=m.index+m[0].length }
+  if(!ch) return; if(last<t.length) f.appendChild(document.createTextNode(t.slice(last))); p.replaceChild(f,n) }
+function walk(r){ if(r.nodeType===3) return fix(r); if(r.nodeType!==1||SKIP[r.nodeName]) return; const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT), a=[]; while(w.nextNode()) a.push(w.currentNode); a.forEach(fix) }
+new MutationObserver(ms=>ms.forEach(m=>{ if(m.type==='characterData') fix(m.target); else m.addedNodes.forEach(walk) })).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+if(document.body) walk(document.body); document.addEventListener('DOMContentLoaded',()=>walk(document.body));
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -559,7 +580,7 @@ h1 small{font-size:.55em}
       <li><b>A</b> 嘴巴張大，<b>E</b> 嘴巴小一點。</li>
       <li>先聽老師唸，再自己唸一次。</li>
     </ol>
-    <p class="phcredit">拼音練習的圖片來自 Microsoft Fluent Emoji 與 Wikimedia Commons，作者與授權請見 <a href="img/ph/credits.html" target="_blank">圖片來源</a>。</p>
+    <p class="phcredit">網站的卡通圖片來自 Microsoft Fluent Emoji，部分照片來自 Wikimedia Commons，作者與授權請見 <a href="img/ph/credits.html" target="_blank">圖片來源</a>。</p>
   </div></section>
 </div>
 
@@ -989,7 +1010,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-06-4";
+  const APP_VER="2026-12-06-5";
   let newer=null;
   async function check(){
     try{
