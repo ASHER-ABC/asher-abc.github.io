@@ -261,6 +261,7 @@ button:focus-visible{outline:3px dashed var(--orange);outline-offset:3px}
 .phcol button.bad{animation:shake .35s}
 .phxopts{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:360px}
 .phxopts .cfb{font-family:var(--display);font-weight:800;font-size:30px;text-transform:none}
+.gbok .tb{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.gbpic{font-size:44px;line-height:1}.gbpic .sw{display:inline-block;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);vertical-align:middle}.gben{font-family:var(--display);font-size:30px}.gbzh{font-size:20px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;width:100%}
 .lc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;background:#fff}
 .lc .sw{display:block;width:42px;height:42px;border-radius:50%;border:3px solid var(--ink)}.lc .pic{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:40px;line-height:1.1}.lc .num{font-family:var(--display);font-weight:800;font-size:40px;line-height:1.1}
@@ -1010,7 +1011,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-06-5";
+  const APP_VER="2026-12-06-6";
   let newer=null;
   async function check(){
     try{
@@ -1194,8 +1195,8 @@ function nextBal(){
 }
 function pickBal(w,b){ if(lock) return;
   if(w[0]===cur[0]){ lock=true; b.classList.add('pop'); if(first){ score++; $('gbstars').textContent='⭐'.repeat(score) }
-    $('gbmsg').innerHTML=`<span class="ok">Great job! ${cur[0]}</span>`; say(cur[0]).then(()=>{}); ri++; setTimeout(nextBal,1300) }
-  else { first=false; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('gbmsg').innerHTML=`<div class="tcard"><div class="tt">🧑‍🏫 Good try! 再聽一次</div><div class="tb">這個是 <b>${w[0]}</b>，找找看 <b>${cur[0]}</b> 在哪裡？</div></div>`; say(w[0]).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>say(cur[0])) } }
+    $('gbmsg').innerHTML=`<div class="tcard gbok"><div class="tt">✅ Great job!</div><div class="tb"><span class="gbpic">${pic(cur)}</span><b class="gben">${cur[0]}</b><span class="gbzh">${zh(cur[0])}</span></div></div>`; say(cur[0]).then(()=>{}); ri++; setTimeout(nextBal,2200) }
+  else { first=false; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('gbmsg').innerHTML=`<div class="tcard"><div class="tt">🧑‍🏫 Good try! 再聽一次</div><div class="tb">這個是 <b>${w[0]}</b>（${zh(w[0])}），找找看 <b>${cur[0]}</b> 在哪裡？</div></div>`; say(w[0]).then(()=>new Promise(r=>setTimeout(r,400))).then(()=>say(cur[0])) } }
 $('gbstart').onclick=startBal;
 $('gbplay').onclick=()=>{ if(cur&&ri<rounds.length) say(cur[0]); else startBal() };
 
