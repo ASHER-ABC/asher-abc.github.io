@@ -466,7 +466,6 @@ h1 small{font-size:.55em}
       <div class="qmsg" id="phmmsg" aria-live="polite"></div>
       <button class="primary" id="phmnew">換一組 ↻</button>
     </div>
-    <p class="phcredit">照片來源：<a href="img/ph/credits.html" target="_blank">Wikimedia Commons（點這裡看作者與授權）</a></p>
 
     <div class="gbox" id="phb3" hidden>
       <div class="gtop"><span class="qcount" id="phrcount">先自己念念看</span><span class="qstars" id="phrstars"></span></div>
@@ -559,6 +558,7 @@ h1 small{font-size:.55em}
       <li><b>A</b> 嘴巴張大，<b>E</b> 嘴巴小一點。</li>
       <li>先聽老師唸，再自己唸一次。</li>
     </ol>
+    <p class="phcredit">拼音練習的照片來自 Wikimedia Commons，作者與授權請見 <a href="img/ph/credits.html" target="_blank">圖片來源</a>。</p>
   </div></section>
 </div>
 
@@ -988,7 +988,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-06-2";
+  const APP_VER="2026-12-06-3";
   let newer=null;
   async function check(){
     try{
