@@ -541,7 +541,7 @@ h1 small{font-size:.55em}
         <div class="phstep" id="phrstep">像念注音一樣，一個音一個音念，再拼起來！</div>
       </div>
       <div class="row" style="justify-content:center"><button class="primary" id="phrcheck" style="background:var(--mint)">🔊 對答案</button></div>
-      <div class="row" id="phrrate" style="justify-content:center" hidden><button class="primary" id="phrok" style="background:var(--yellow)">😀 我念對了</button><button id="phrno">🔁 等一下再練</button></div>
+      <div class="row" id="phrrate" style="justify-content:center" hidden><button class="primary" id="phrok" style="background:var(--yellow)">下一個 ▶</button></div>
     </div>
   </section>
 
@@ -1063,7 +1063,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-14-4";
+  const APP_VER="2026-12-14-5";
   let newer=null;
   async function check(){
     try{
@@ -1515,14 +1515,14 @@ let RQ=[],rStar=0,rDone=0,rTot=0,rcur=null;
 function rStart(){ RQ=sh(grp.w.slice()); rStar=0; rDone=0; rTot=RQ.length; $('phrstars').textContent=''; rNext() }
 function rNext(){ halt(); $('phrrate').hidden=true; $('phrcheck').hidden=false;
   if(!RQ.length){ $('phrcount').textContent='全部念完了！'; $('phrpic').textContent='🏆'; $('phrzh').innerHTML='&nbsp;'; $('phrtiles').innerHTML='';
-    $('phrstep').innerHTML=`🎉 Great job! 拿到 ${rStar} 顆星`; $('phrcheck').textContent='再念一次 ↻'; $('phrcheck').onclick=rStart; return }
+    $('phrstep').innerHTML='🎉 Great job! 全部念完了！'; $('phrcheck').textContent='再念一次 ↻'; $('phrcheck').onclick=rStart; return }
   rcur=RQ.shift(); $('phrcheck').textContent='🔊 對答案'; $('phrcheck').onclick=rCheck;
   $('phrcount').textContent=`第 ${rDone+1} / ${rTot} 個`; $('phrpic').textContent='❓'; $('phrzh').innerHTML='&nbsp;';
   tiles($('phrtiles'),rcur,$('phrstep')); $('phrstep').textContent='先自己念念看，不會可以點字母聽音' }
 async function rCheck(){ $('phrcheck').hidden=true; const ok=await blendOf($('phrtiles'),rcur,$('phrstep'));
   $('phrpic').innerHTML=pic(rcur,1); $('phrzh').textContent=rcur[2]; $('phrrate').hidden=false }
-$('phrok').onclick=()=>{ rStar++; rDone++; $('phrstars').textContent='⭐'.repeat(rStar); rNext() };
-$('phrno').onclick=()=>{ RQ.push(rcur); rNext() };
+$('phrok').onclick=()=>{ rDone++; rNext() };
+
 
 
 // ---- 👏 音節拼讀：先切音節，每段用字母音拼，再連起來 ----
