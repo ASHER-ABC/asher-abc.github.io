@@ -262,7 +262,7 @@ button:focus-visible{outline:3px dashed var(--orange);outline-offset:3px}
 .phxopts{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:360px}
 .phxopts .cfb{font-family:var(--display);font-weight:800;font-size:30px;text-transform:none}
 .gbok .tb{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.gbpic{font-size:44px;line-height:1}.gbpic .sw{display:inline-block;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);vertical-align:middle}.gben{font-family:var(--display);font-size:30px}.gbzh{font-size:20px}
-.lc .en.long{font-size:16px;text-align:center}
+.lc .en{white-space:nowrap}
 .frimg{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.15em}
 .lc .en i,.gsslots i{font-style:normal}.sy0{color:var(--ink)}.sy1{color:#e0632b}.sydot{color:#bbb;margin:0 1px}
 .gsq{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:18px}.gsq .pic{font-size:72px}.gsq .zh{font-size:20px}
@@ -1034,7 +1034,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-14-2";
+  const APP_VER="2026-12-14-3";
   let newer=null;
   async function check(){
     try{
@@ -1180,8 +1180,8 @@ const TOP=[
  {id:'body',name:'👀 身體',w:[['eye','👁️'],['ear','👂'],['nose','👃'],['mouth','👄'],['hand','✋'],['foot','🦶'],['leg','🦵'],['tooth','🦷']]}];
 const ZH={mango:'芒果',pineapple:'鳳梨',pomegranate:'石榴',papaya:'木瓜',plum:'李子',kiwi:'奇異果',guava:'芭樂',lychee:'荔枝',coconut:'椰子',blueberry:'藍莓',avocado:'酪梨',blackberry:'黑莓',cantaloupe:'哈密瓜',starfruit:'楊桃','dragon fruit':'火龍果',jackfruit:'菠蘿蜜',red:'紅色',blue:'藍色',yellow:'黃色',green:'綠色',orange:'橘色',purple:'紫色',pink:'粉紅色',black:'黑色',white:'白色',brown:'咖啡色',cat:'貓',dog:'狗',bird:'鳥',fish:'魚',pig:'豬',duck:'鴨子',rabbit:'兔子',lion:'獅子',monkey:'猴子',elephant:'大象',apple:'蘋果',banana:'香蕉',grapes:'葡萄',lemon:'檸檬',peach:'桃子',strawberry:'草莓',watermelon:'西瓜',cherry:'櫻桃',pear:'梨子',one:'一',two:'二',three:'三',four:'四',five:'五',six:'六',seven:'七',eight:'八',nine:'九',ten:'十',eye:'眼睛',ear:'耳朵',nose:'鼻子',mouth:'嘴巴',hand:'手',foot:'腳',leg:'腿',tooth:'牙齒'};
 const ZHT={fruit:{orange:'柳橙'}};
-const SYL={"apple": "ap·ple", "banana": "ba·na·na", "cherry": "cher·ry", "mango": "man·go", "orange": "or·ange", "pineapple": "pine·ap·ple", "strawberry": "straw·ber·ry", "watermelon": "wa·ter·mel·on", "pomegranate": "pom·e·gran·ate", "papaya": "pa·pa·ya", "kiwi": "ki·wi", "guava": "gua·va", "lychee": "ly·chee", "coconut": "co·co·nut", "blueberry": "blue·ber·ry", "avocado": "av·o·ca·do", "blackberry": "black·ber·ry", "cantaloupe": "can·ta·loupe", "starfruit": "star·fruit", "dragon fruit": "drag·on·fruit", "jackfruit": "jack·fruit", "lemon": "lem·on", "yellow": "yel·low", "purple": "pur·ple", "rabbit": "rab·bit", "lion": "li·on", "monkey": "mon·key", "elephant": "el·e·phant", "seven": "sev·en"};
-const sylHTML=w=>(SYL[w]||w).split('·').map((x,i)=>`<i class="sy${i%2}">${x}</i>`).join('<i class="sydot">·</i><wbr>');
+const SYL={"apple": "ap·ple", "banana": "ba·na·na", "cherry": "cher·ry", "mango": "man·go", "orange": "or·ange", "pineapple": "pine·ap·ple", "strawberry": "straw·ber·ry", "watermelon": "wa·ter·mel·on", "pomegranate": "pom·e·gran·ate", "papaya": "pa·pa·ya", "kiwi": "ki·wi", "guava": "gua·va", "lychee": "ly·chee", "coconut": "co·co·nut", "blueberry": "blue·ber·ry", "avocado": "av·o·ca·do", "blackberry": "black·ber·ry", "cantaloupe": "can·ta·loupe", "starfruit": "star·fruit", "dragon fruit": "drag·on· fruit", "jackfruit": "jack·fruit", "lemon": "lem·on", "yellow": "yel·low", "purple": "pur·ple", "rabbit": "rab·bit", "lion": "li·on", "monkey": "mon·key", "elephant": "el·e·phant", "seven": "sev·en"};
+const sylHTML=w=>(SYL[w]||w).split('·').map((x,i)=>`<i class="sy${i%2}">${x}</i>`).join('');
 const BCOL=['#ffc6dc','#ffe680','#b8f0d2','#bfe0ff','#dccbff','#ffd3b0'];
 let topic=TOP[0];
 const $=id=>document.getElementById(id);
@@ -1196,7 +1196,7 @@ $('gm0').onclick=()=>gmode(0); $('gm1').onclick=()=>gmode(1); $('gm2').onclick=(
 let lrun=0;
 const zh=w=>(ZHT[topic.id]&&ZHT[topic.id][w])||ZH[w]||'';
 function drawLearn(){ lrun++; const g=$('glgrid'); g.innerHTML=''; $('glcount').textContent=`${topic.name}：點圖片聽英文`;
-  topic.w.forEach(w=>{ const b=document.createElement('button'); b.className='lc'; b.innerHTML=`${pic(w)}<span class="en${w[0].length>8?' long':''}">${sylHTML(w[0])}</span><span class="zh">${zh(w[0])}</span>`;
+  topic.w.forEach(w=>{ const b=document.createElement('button'); b.className='lc'; b.innerHTML=`${pic(w)}<span class="en" style="font-size:${Math.min(20,Math.floor(150/w[0].length))}px">${sylHTML(w[0])}</span><span class="zh">${zh(w[0])}</span>`;
     b.onclick=async()=>{ const id=++lrun; g.querySelectorAll('.on').forEach(x=>x.classList.remove('on')); b.classList.add('on'); await say(w[0]); if(id===lrun) b.classList.remove('on') }; g.appendChild(b) }) }
 $('glall').onclick=async()=>{ const id=++lrun; const bs=[...$('glgrid').children];
   for(let i=0;i<bs.length;i++){ if(id!==lrun) return; bs[i].classList.add('on'); bs[i].scrollIntoView({block:'center',behavior:'smooth'}); await say(topic.w[i][0]); bs[i].classList.remove('on'); if(id!==lrun) return; await new Promise(r=>setTimeout(r,700)) } };
