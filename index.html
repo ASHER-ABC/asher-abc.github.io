@@ -486,7 +486,7 @@ h1 small{font-size:.55em}
 
   <section class="pane" id="phon" hidden>
     <h2>拼音練習</h2>
-    <div class="gmodes" style="justify-content:center"><button id="phm1" aria-pressed="true">🔤 拼拼看</button><button id="phm3" aria-pressed="false">📖 自己念念看</button><button id="phm2" aria-pressed="false">🔗 配對</button><button id="phm4" aria-pressed="false">👏 音節拼讀</button></div>
+    <div class="gmodes" style="justify-content:center"><button id="phm1" aria-pressed="true">🔤 拼拼看</button><button id="phm3" aria-pressed="false">📖 自己念念看</button><button id="phm2" aria-pressed="false">🔗 配對</button></div>
     <div class="phgroups" id="phgroups"></div>
     <div class="tcard phtip" id="phtip"></div>
 
@@ -511,25 +511,6 @@ h1 small{font-size:.55em}
       <div class="phmatch"><div class="phcol" id="phml"></div><div class="phcol" id="phmr"></div></div>
       <div class="qmsg" id="phmmsg" aria-live="polite"></div>
       <button class="primary" id="phmnew">換一組 ↻</button>
-    </div>
-
-    <div class="gbox" id="phb4" hidden>
-      <div class="phgroups" id="phsg"></div>
-      <div class="tcard phtip" id="phstip"></div>
-      <div class="phwords" id="phswords"></div>
-      <div class="phcard">
-        <button class="phpic" id="phspic" aria-label="聽整個字"></button>
-        <div class="phzh" id="phszh"></div>
-        <div class="phbeat" id="phsbeat"></div>
-        <div class="phsyls" id="phsyls"></div>
-        <div class="phstep" id="phsstep"></div>
-      </div>
-      <div class="row" style="justify-content:center">
-        <button id="phsprev" aria-label="上一個">◀</button>
-        <button class="primary" id="phsblend" style="background:var(--mint)">▶ 拼拼看</button>
-        <button class="primary" id="phswhole" style="background:var(--yellow)">🔊 整個字</button>
-        <button id="phsnext" aria-label="下一個">▶</button>
-      </div>
     </div>
 
     <div class="gbox" id="phb3" hidden>
@@ -1063,7 +1044,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-14-5";
+  const APP_VER="2026-12-14-6";
   let newer=null;
   async function check(){
     try{
@@ -1525,37 +1506,10 @@ $('phrok').onclick=()=>{ rDone++; rNext() };
 
 
 
-// ---- 👏 音節拼讀：先切音節，每段用字母音拼，再連起來 ----
-const PHS=[{"id": "cmp", "lab": "合成字", "tip": "兩個小字合在一起，從中間切開，一段一段拼", "w": [["sunset", "🌇", "夕陽", "s:s u:u n:N2=sˈʌn|s:s e:e t:t=sˈɛt", "sˈʌnsɛt"], ["cupcake", "🧁", "杯子蛋糕", "c:c u:u p:p=kˈʌp|c:c a:A^ k:k e:-_=kˈAk", "kˈʌpkAk"], ["pancake", "🥞", "鬆餅", "p:p a:a n:N2=pˈæn|c:c a:A^ k:k e:-_=kˈAk", "pˈænkAk"], ["rainbow", "🌈", "彩虹", "r:r ai:A n:N2=ɹˈAn|b:b ow:O=bˈO", "ɹˈAnbO"], ["snowman", "⛄", "雪人", "s:s n:n ow:O=snˈO|m:m a:a n:N2=mˈæn", "snˈOmæn"], ["hotdog", "🌭", "熱狗", "h:h o:o t:t=hˈɑt|d:d o:o g:g=dˈɔɡ", "hˈɑtdɔɡ"], ["laptop", "💻", "筆電", "l:l a:a p:p=lˈæp|t:t o:o p:p=tˈɑp", "lˈæptɑp"], ["sailboat", "⛵", "帆船", "s:s ai:A l:L2=sˈAl|b:b oa:O t:t=bˈOt", "sˈAlbOt"]]}, {"id": "vccv", "lab": "中間兩個子音", "tip": "兩個母音中間夾著兩個子音，就從兩個子音中間切開", "w": [["rabbit", "🐰", "兔子", "r:r a:a b:b=ɹˈæb|b:b i:i t:t=bˈɪt", "ɹˈæbɪt"], ["kitten", "🐱", "小貓", "k:k i:i t:t=kˈɪt|t:t e:e n:N2=tˈɛn", "kˈɪtən"], ["napkin", "🧻", "餐巾紙", "n:n a:a p:p=nˈæp|k:k i:i n:N2=kˈɪn", "nˈæpkɪn"], ["basket", "🧺", "籃子", "b:b a:a s:s=bˈæs|k:k e:e t:t=kˈɛt", "bˈæskɪt"], ["magnet", "🧲", "磁鐵", "m:m a:a g:g=mˈæɡ|n:n e:e t:t=nˈɛt", "mˈæɡnɪt"], ["tennis", "🎾", "網球", "t:t e:e n:N2=tˈɛn|n:n i:i s:s=nˈɪs", "tˈɛnɪs"], ["insect", "🐞", "昆蟲", "i:i n:N2=ˈɪn|s:s e:e c:c t:t=sˈɛkt", "ˈɪnsɛkt"], ["pumpkin", "🎃", "南瓜", "p:p u:u m:m p:p=pˈʌmp|k:k i:i n:N2=kˈɪn", "pˈʌmpkɪn"]]}, {"id": "vcv", "lab": "母音後面切", "tip": "母音後面只有一個子音，切在母音後面，前面的母音念字母的名字（長母音）", "w": [["baby", "👶", "嬰兒", "b:b a:A=bˈA|b:b y:Y2=bi", "bˈAbi"], ["pony", "🐴", "小馬", "p:p o:O=pˈO|n:n y:Y2=ni", "pˈOni"], ["robot", "🤖", "機器人", "r:r o:O=ɹˈO|b:b o:o t:t=bˈɑt", "ɹˈObɑt"], ["zero", "0️⃣", "零", "z:z e:E=zˈi|r:r o:O=ɹO", "zˈiɹO"], ["lazy", "🦥", "懶惰", "l:l a:A=lˈA|z:z y:Y2=zi", "lˈAzi"]]}];
-let sg=PHS[0], si=0;
-function sDrawGroups(){ const b0=$('phsg'); b0.innerHTML=''; PHS.forEach(g=>{ const b=document.createElement('button'); b.textContent=g.lab; b.setAttribute('aria-pressed',g===sg); b.onclick=()=>{ sg=g; si=0; sDrawGroups(); sDraw() }; b0.appendChild(b) }); $('phstip').innerHTML=`<div class="tb"><b>${sg.lab}</b>：${sg.tip}</div>` }
-function sParts(w){ return w[3].split('|').map(x=>{ const [t,ipa]=x.split('='); return {T:parse(t),key:'y_'+ipa} }) }
-function sDraw(){ halt(); const box=$('phswords'); box.innerHTML=''; sg.w.forEach((w,i)=>{ const b=document.createElement('button'); b.textContent=w[0]; b.setAttribute('aria-pressed',i===si); b.onclick=()=>{ si=i; sDraw() }; box.appendChild(b) });
-  const w=sg.w[si], P=sParts(w); $('phspic').textContent=w[1]; $('phszh').textContent=w[2]; $('phsbeat').textContent=`👏 ${P.length} 拍`;
-  const S=$('phsyls'); S.innerHTML='';
-  P.forEach((pt,j)=>{ if(j){ const c=document.createElement('span'); c.className='phcut'; c.textContent='|'; S.appendChild(c) }
-    const g=document.createElement('div'); g.className='phsyl'; const tb=document.createElement('div'); tb.className='phtiles'; g.appendChild(tb);
-    tiles(tb,[w[0],'','',pt.T.map(t=>t.L+':'+t.k+t.mg).join(' ')],$('phsstep'));
-    const sb=document.createElement('button'); sb.className='sylbtn'; sb.textContent='🔊 '+pt.T.map(t=>t.L).join(''); sb.onclick=async()=>{ quiet(); const id=run; g.classList.add('on'); $('phsstep').textContent=pt.T.map(t=>t.L).join(''); await word(pt.key); if(id===run) g.classList.remove('on') };
-    g.appendChild(sb); S.appendChild(g) });
-  $('phsstep').textContent='每一段先用字母音拼出來，再連起來！' }
-async function sBlend(){ quiet(); const id=run; const w=sg.w[si], P=sParts(w), G=[...$('phsyls').querySelectorAll('.phsyl')];
-  for(let j=0;j<P.length;j++){ const T=P[j].T, bs=[...G[j].querySelector('.phtiles').children];
-    for(let i=0;i<T.length;i++){ const t=T[i]; if(t.k==='-') continue; if(id!==run) return;
-      const els=t.mg?bs.filter((x,k)=>T[k].mg):[bs[i]]; els.forEach(x=>x.classList.add('on')); $('phsstep').textContent=stepTxt(t);
-      await snd(t.k); if(id!==run) return; await wait(320); els.forEach(x=>x.classList.remove('on')) }
-    if(id!==run) return; G[j].classList.add('on'); $('phsstep').textContent=`第 ${j+1} 拍：${T.map(t=>t.L).join('')}`; await word(P[j].key); if(id!==run) return; await wait(450); G[j].classList.remove('on') }
-  if(id!==run) return; G.forEach(x=>x.classList.add('on')); $('phsstep').textContent=`連起來：${w[0]}`; await word('w_'+w[0]); if(id!==run) return; await wait(500); G.forEach(x=>x.classList.remove('on')) }
-$('phsblend').onclick=sBlend;
-$('phswhole').onclick=$('phspic').onclick=async()=>{ quiet(); const id=run; const G=[...$('phsyls').querySelectorAll('.phsyl')]; G.forEach(x=>x.classList.add('on')); await word('w_'+sg.w[si][0]); if(id===run) G.forEach(x=>x.classList.remove('on')) };
-$('phsprev').onclick=()=>{ si=(si-1+sg.w.length)%sg.w.length; sDraw() };
-$('phsnext').onclick=()=>{ si=(si+1)%sg.w.length; sDraw() };
-
 // ---- 模式切換 ----
-function setMode(m){ mode=m; ['phm1','phm2','phm3','phm4'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i+1===m)); $('phb1').hidden=m!==1; $('phb2').hidden=m!==2; $('phb3').hidden=m!==3; $('phb4').hidden=m!==4; $('phgroups').hidden=m===4; $('phtip').hidden=m===4;
-  if(m===4){ halt(); sDrawGroups(); sDraw(); return }
+function setMode(m){ mode=m; ['phm1','phm2','phm3'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i+1===m)); $('phb1').hidden=m!==1; $('phb2').hidden=m!==2; $('phb3').hidden=m!==3;
   if(m===1&&grp===ALL) grp=PHG[0]; drawGroups(); show() }
-$('phm1').onclick=()=>setMode(1); $('phm2').onclick=()=>setMode(2); $('phm3').onclick=()=>setMode(3); $('phm4').onclick=()=>setMode(4);
+$('phm1').onclick=()=>setMode(1); $('phm2').onclick=()=>setMode(2); $('phm3').onclick=()=>setMode(3);
 drawGroups(); show();
 window.phStop=halt;
 })();
