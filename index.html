@@ -1090,7 +1090,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-15-4";
+  const APP_VER="2026-12-18-1";
   let newer=null;
   async function check(){
     try{
@@ -1528,13 +1528,16 @@ const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let run=0;
 function pStop(){ if(pSrc){ try{ pSrc.onended=null; pSrc.stop() }catch(e){} const x=pSrc; pSrc=null; if(x._res) x._res() } }
-function halt(){ run++; pStop(); try{ stopClip() }catch(e){} try{ window.aiStop&&window.aiStop() }catch(e){} document.querySelectorAll('#phon .on').forEach(x=>x.classList.remove('on')) }
+let kicks=[]; const kickAll=()=>{ const k=kicks; kicks=[]; k.forEach(f=>f()) };
+// 聲音被打斷或手機卡住時，不要讓拼音一直停在那裡
+const safe=(p,sec)=>Promise.race([p,new Promise(r=>kicks.push(r)),new Promise(r=>setTimeout(r,(sec+2)*1000))]);
+function halt(){ run++; kickAll(); pStop(); try{ stopClip() }catch(e){} try{ window.aiStop&&window.aiStop() }catch(e){} document.querySelectorAll('#phon .on').forEach(x=>x.classList.remove('on')) }
 function quiet(){ try{ stop() }catch(e){} try{ tStop(); hush() }catch(e){} try{ window.lvStop&&window.lvStop() }catch(e){} halt() }
 async function word(w){ pStop(); try{ stopClip() }catch(e){} try{ window.aiStop&&window.aiStop() }catch(e){} await wake();
   if(!pBuf){ if(!pP){ const b=Uint8Array.from(atob(PB),c=>c.charCodeAt(0)); pP=new Promise((ok,no)=>ctx.decodeAudioData(b.buffer,ok,no)) } pBuf=await pP }
   const r=PR[w]; if(!r) return window.ttsSay?window.ttsSay(w):undefined;
   return new Promise(res=>{ const x=ctx.createBufferSource(); x.buffer=pBuf; out(x,r[0],r[1]); x._res=res; x.onended=()=>{ if(pSrc===x) pSrc=null; res() }; pSrc=x; x.start(0,r[0],r[1]-r[0]) }) }
-const snd=k=>TS[k]?clip(TS[k],null):k.startsWith('SP:')?(window.spQ?Promise.resolve(window.spQ(k.slice(3))):Promise.resolve()):k.startsWith('C_')?word(k):Promise.resolve();
+const snd=k=>TS[k]?safe(clip(TS[k],null),TS[k][1]-TS[k][0]):k.startsWith('SP:')?(window.spQ?safe(Promise.resolve(window.spQ(k.slice(3))),4):Promise.resolve()):k.startsWith('C_')?safe(word(k),3):Promise.resolve();
 const parse=str=>str.split(' ').map(t=>{ const i=t.indexOf(':'); let L=t.slice(0,i), k=t.slice(i+1), mg=''; if(k.endsWith('^')){ mg='^'; k=k.slice(0,-1) } if(k.endsWith('_')){ mg='_'; k=k.slice(0,-1) } return {L,k,mg} });
 const isV=k=>/^[AEIOaeiouY]|Y2$/.test(k);
 
@@ -1561,7 +1564,7 @@ async function blendOf(box,w,stepEl){ quiet(); const id=run; const T=parse(w[3])
     const els=t.mg?bs.filter((x,j)=>T[j].mg):[bs[i]]; els.forEach(x=>x.classList.add('on')); stepEl.textContent=stepTxt(t);
     await snd(t.k); if(id!==run) return false; await wait(380); els.forEach(x=>x.classList.remove('on')) }
   if(id!==run) return false; await wait(250); bs.forEach(x=>x.classList.add('on')); stepEl.textContent=`拼起來：${w[0]}`;
-  await word(w[0]); if(id!==run) return false; await wait(500); if(id===run) bs.forEach(x=>x.classList.remove('on')); return true }
+  await safe(word(w[0]),4); if(id!==run) return false; await wait(500); if(id===run) bs.forEach(x=>x.classList.remove('on')); return true }
 const blend=()=>blendOf($('phtiles'),grp.w[wi],$('phstep'));
 $('phblend').onclick=blend;
 $('phwhole').onclick=$('phpic').onclick=async()=>{ quiet(); const id=run; const bs=[...$('phtiles').children]; bs.forEach(x=>x.classList.add('on')); await word(grp.w[wi][0]); if(id===run) bs.forEach(x=>x.classList.remove('on')) };
