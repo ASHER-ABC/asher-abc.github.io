@@ -23,7 +23,8 @@
 <style>[hidden]{display:none!important} html,body{margin:0} img{max-width:100%} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img.fe{height:1.15em;width:auto;vertical-align:-.2em;display:inline-block;pointer-events:none;-webkit-user-drag:none}
 
 /* ---- 💬 回饋 ---- */
-#fbbtn{position:fixed;right:12px;bottom:14px;z-index:60;background:var(--lilac);font-size:15px;padding:7px 14px}
+.banner{position:relative}
+#fbbtn{position:absolute;right:8px;top:8px;z-index:5;background:rgba(255,253,246,.9);font-size:13px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
 #fbbtn[hidden]{display:none}
 #fbwrap{position:fixed;inset:0;z-index:80;background:rgba(59,42,74,.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
 #fbwrap[hidden]{display:none}
@@ -416,7 +417,7 @@ h1 small{font-size:.55em}
 <div class="upd" id="upd" hidden role="alert"><span>🎉 有新版本囉！</span><button id="updbtn">點我更新</button></div>
 <div class="wrap">
 
-  <div class="banner" role="img" aria-label="ABC 跟讀卡">
+  <div class="banner" role="img" aria-label="ABC 跟讀卡"><button id="fbbtn" hidden>💬 回饋</button>
     <svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient></defs>
       <rect x="0" y="0" width="400" height="210" rx="26" fill="url(#bsky)"/>
@@ -1108,7 +1109,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-21-2"; window.APP_VER=APP_VER;
+  const APP_VER="2026-12-21-3"; window.APP_VER=APP_VER;
   let newer=null;
   async function check(){
     try{
@@ -1670,7 +1671,6 @@ drawGroups(); show();
 window.phStop=halt; window.phTiles=tiles; window.phBlend=blendOf; window.phWord=word; window.phSnd=snd; window.phParse=parse; window.phStep=stepTxt; window.phQuiet=quiet;
 })();
 </script>
-<button id="fbbtn" hidden>💬 回饋</button>
 <div id="fbwrap" hidden role="dialog" aria-modal="true" aria-labelledby="fbh"><div id="fbbox">
   <h3 id="fbh">💬 給我們建議</h3>
   <p class="fbsub">用起來哪裡怪怪的、想要什麼新功能，都可以告訴我們，謝謝你！</p>
