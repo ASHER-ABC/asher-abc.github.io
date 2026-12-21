@@ -1108,7 +1108,7 @@ document.getElementById('spplay').onclick=()=>{ tStop(); hush();
 <script>
 // ---- 版本檢查：舊版就跳通知 ----
 (function(){
-  const APP_VER="2026-12-21-1"; window.APP_VER=APP_VER;
+  const APP_VER="2026-12-21-2"; window.APP_VER=APP_VER;
   let newer=null;
   async function check(){
     try{
@@ -1688,8 +1688,8 @@ window.phStop=halt; window.phTiles=tiles; window.phBlend=blendOf; window.phWord=
 <script>
 // ---- 💬 回饋：送到 Google 表單 ----
 (function(){
-  // 表單網址與 4 題的 entry 編號：回饋類型、哪個頁面、想說的話、怎麼稱呼
-  const FB={url:'', e:['','','','']};
+  // 回饋經 FormSubmit 轉寄到 Gmail（用代碼，不直接寫出 email）
+  const FB={url:'https://formsubmit.co/ajax/d02671b2b5118924917a10b2effd0eee'};
   const $=id=>document.getElementById(id);
   if(!FB.url) return;
   $('fbbtn').hidden=false;
@@ -1708,11 +1708,11 @@ window.phStop=halt; window.phTiles=tiles; window.phBlend=blendOf; window.phWord=
     const name=$('fbname').value.trim(); try{ localStorage.setItem('fbname',name) }catch(e){}
     const dev=/iPhone|iPad/.test(navigator.userAgent)?'iPhone/iPad':/Android/.test(navigator.userAgent)?'Android':'電腦';
     const ver=window.APP_VER||'';
-    const body=new URLSearchParams();
-    [type, sel.value+'（'+dev+(ver?'，版本 '+ver:'')+'）', txt, name].forEach((v,i)=>body.append('entry.'+FB.e[i],v));
+    const body=JSON.stringify({_subject:'ABC 跟讀卡 回饋：'+type+'（'+sel.value+'）', '類型':type, '頁面':sel.value, '想說的話':txt, '稱呼':name||'（沒填）', '裝置':dev, '版本':ver, _template:'table', _captcha:'false'});
     $('fbsend').disabled=true; $('fbmsg').textContent='送出中…';
     try{
-      await fetch(FB.url.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',body});
+      const r=await fetch(FB.url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body});
+      if(!r.ok) throw new Error(r.status); let j={}; try{ j=await r.json() }catch(e){} if(String(j.success)==='false') throw new Error(j.message||'fail');
       $('fbtext').value=''; $('fbmsg').innerHTML='🎉 收到了，謝謝你的回饋！';
       setTimeout(close,1600);
     }catch(e){ $('fbsend').disabled=false; $('fbmsg').textContent='送不出去，請檢查網路再試一次'; }
